@@ -2,7 +2,9 @@ package SauceLabs;
 
 import java.io.File;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.io.FileUtils;
@@ -35,9 +37,6 @@ public void login() throws InterruptedException {
 }
 @Test(priority=2)
 public void AddProducts() throws InterruptedException {
-	//driver.switchTo().alert().accept();
-	Actions actions = new Actions(driver);
-	actions.sendKeys(Keys.ENTER).perform();
 	List<WebElement> addToCartBtns = driver.findElements(By.xpath("//div[number(translate(normalize-space(string(.)), '$', '')) < 10.00]//following-sibling::button"));
 	for(WebElement item: addToCartBtns) {
 		System.out.println(item.getText());
@@ -61,9 +60,10 @@ public void AddProducts() throws InterruptedException {
 }
 @Test(priority=3)
 public void ScreenShot() throws IOException {
+	String timestamp=new SimpleDateFormat("yyyy-MM-dd_HH-mm").format(new Date());
 	TakesScreenshot ts=(TakesScreenshot)driver;
 	File source=ts.getScreenshotAs(OutputType.FILE);
-	String dest=System.getProperty("user.dir")+"\\Screenshots\\"+"img1.png";
+	String dest=System.getProperty("user.dir")+"\\Screenshots\\"+timestamp+"-"+"img1.png";
 	FileUtils.copyFile(source,new File(dest));
 }
 @AfterSuite
